@@ -1,0 +1,328 @@
+/* Form Responder Styles */
+
+.responder-wrapper {
+    /* Mantenemos tus colores y diseño */
+    background: var(--bg-gradient, linear-gradient(135deg, #667eea 0%, #764ba2 100%));
+    background-attachment: fixed;
+    padding: 40px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    /* --- ESTO ES LO NUEVO QUE ARREGLA EL SCROLL --- */
+    height: 100vh;
+    /* Le decimos que ocupe exactamente toda la ventana */
+    overflow-y: auto;
+    /* Forzamos a que cree su propia barra de desplazamiento vertical */
+    box-sizing: border-box;
+    /* Evita que el padding rompa el tamaño de la caja */
+
+    --theme-primary: #667eea;
+    --theme-secondary: #764ba2;
+}
+
+/* Theme Classes */
+.theme-default {
+    --theme-primary: #667eea;
+    --theme-secondary: #764ba2;
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --card-bg: #ffffff;
+    --text-main: #333333;
+    --text-secondary: #666666;
+    --input-bg: #ffffff;
+    --input-border: #e0e0e0;
+}
+
+.theme-dark {
+    --theme-primary: #BB86FC;
+    --theme-secondary: #03DAC6;
+    --bg-gradient: linear-gradient(135deg, #121212 0%, #2c2c2c 100%);
+    --card-bg: #1e1e1e;
+    --text-main: #e0e0e0;
+    --text-secondary: #aaaaaa;
+    --input-bg: #2d2d2d;
+    --input-border: #444444;
+}
+
+.theme-nature {
+    --theme-primary: #2d6a4f;
+    --theme-secondary: #40916c;
+    --bg-gradient: linear-gradient(135deg, #d8f3dc 0%, #b7e4c7 100%);
+    --card-bg: #f1f8e9;
+    --text-main: #1b4332;
+    --text-secondary: #40916c;
+    --input-bg: #ffffff;
+    --input-border: #c7e9b0;
+}
+
+.theme-purple {
+    --theme-primary: #8e44ad;
+    --theme-secondary: #9b59b6;
+    --bg-gradient: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+    --card-bg: #ffffff;
+    --text-main: #4a148c;
+    --text-secondary: #7b1fa2;
+    --input-bg: #fafafa;
+    --input-border: #e1bee7;
+}
+
+.theme-ocean {
+    --theme-primary: #0077b6;
+    --theme-secondary: #00b4d8;
+    --bg-gradient: linear-gradient(135deg, #caf0f8 0%, #ade8f4 100%);
+    --card-bg: #ffffff;
+    --text-main: #023e8a;
+    --text-secondary: #0077b6;
+    --input-bg: #ffffff;
+    --input-border: #90e0ef;
+}
+
+
+
+.responder-container {
+    width: 100%;
+    max-width: 800px;
+    /* Aseguramos que el contenedor pueda crecer todo lo que necesite */
+    height: auto;
+    padding-bottom: 50px;
+    /* Da un poco de aire debajo del botón de enviar */
+}
+
+.responder-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border-top: 5px solid var(--theme-primary);
+    color: var(--text-main);
+}
+
+
+
+.responder-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 15px 0;
+    text-align: center;
+}
+
+
+.responder-description {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin: 0 0 30px 0;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+.responder-empty {
+    text-align: center;
+    color: #999;
+    font-size: 16px;
+    padding: 40px 20px;
+}
+
+.responder-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.responder-question {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.responder-question-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: default;
+}
+
+
+.responder-q-number {
+    font-weight: 700;
+    color: var(--theme-primary);
+    min-width: 20px;
+}
+
+
+.responder-q-text {
+    flex: 1;
+}
+
+.responder-required {
+    color: #ff6b6b;
+    font-weight: 700;
+}
+
+.responder-input-wrapper {
+    margin-top: 8px;
+}
+
+.responder-input {
+    width: 100%;
+    padding: 12px;
+    background: var(--input-bg);
+    color: var(--text-main);
+    border: 2px solid var(--input-border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+
+.responder-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.responder-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.responder-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-main);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+
+.responder-option:hover {
+    background-color: rgba(102, 126, 234, 0.05);
+}
+
+.responder-option input[type="radio"],
+.responder-option input[type="checkbox"] {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--theme-primary);
+    margin: 0;
+}
+
+
+.responder-rating {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.star-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    opacity: 0.3;
+    padding: 0;
+}
+
+.star-btn:hover {
+    transform: scale(1.2);
+    opacity: 0.7;
+}
+
+.star-btn.active {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.responder-submit-btn {
+    background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-secondary) 100%);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+}
+
+
+.responder-submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.responder-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.responder-message {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    animation: slideIn 0.3s ease-out;
+}
+
+.responder-message.success {
+    background: rgba(76, 175, 80, 0.1);
+    color: #2e7d32;
+    border: 1px solid #81c784;
+}
+
+.responder-message.error {
+    background: rgba(244, 67, 54, 0.1);
+    color: #c62828;
+    border: 1px solid #ef5350;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .responder-wrapper {
+        padding: 20px 10px;
+    }
+
+    .responder-card {
+        padding: 20px;
+    }
+
+    .responder-title {
+        font-size: 22px;
+    }
+
+    .responder-submit-btn {
+        width: 100%;
+    }
+
+    .responder-question-label {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

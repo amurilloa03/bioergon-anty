@@ -1,0 +1,12 @@
+{
+  "id_formulario": 18,
+  "id_usuario": 7,
+  "nombre_formulario": "Mi FormularioTest Hand Map",
+  "respuestas": {
+    "1772111322288": "pulgar",
+    "1772111771681": "cadera",
+    "1772110898483": "nacho"
+  },
+  "fecha_respuesta": "2026-02-26T14:16:54.930596",
+  "ip_usuario": "127.0.0.1"
+}

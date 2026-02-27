@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Aquí va el title{% endblock %}</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}" />
+  </head>
+  <body>
+    <header>{% block header %}{% include "header.html" %}{% endblock %}</header>
+
+    <main>
+      {% block content %}
+      <!-- Contenido específico de cada página -->
+      {% endblock %}
+    </main>
+
+    <footer>{% block footer %}{% include "footer.html" %}{% endblock %}</footer>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

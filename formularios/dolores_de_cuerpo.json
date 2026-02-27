@@ -1,0 +1,63 @@
+{
+  "id": 16,
+  "nombre": "Dolores de Cuerpo",
+  "descripcion": "",
+  "preguntas": [
+    {
+      "id": 1771850415473,
+      "tipo": "short-text",
+      "tipo_id": null,
+      "texto": "Descripcion de tu dolor",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 0
+    },
+    {
+      "id": 1771850435928,
+      "tipo": "multiple-choice",
+      "tipo_id": null,
+      "texto": "Tipo de dolor",
+      "requerida": false,
+      "opciones": [
+        "Dolor suave",
+        "Dolor fuerte",
+        "Dolor muy agresivo"
+      ],
+      "imagen": null,
+      "orden": 1
+    },
+    {
+      "id": 1771850479596,
+      "tipo": "muscle-map",
+      "tipo_id": null,
+      "texto": "zona del dolor",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 2
+    },
+    {
+      "id": 1771850491807,
+      "tipo": "date",
+      "tipo_id": null,
+      "texto": "Cuando empezo",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 3
+    },
+    {
+      "id": 1771850503781,
+      "tipo": "rating",
+      "tipo_id": null,
+      "texto": "Calificación",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 4
+    }
+  ],
+  "creado": "2026-02-23T12:40:11.515262",
+  "modificado": "2026-02-23T12:42:07.501459"
+}

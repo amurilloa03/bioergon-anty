@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}Respuestas{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="forms-panel">
+    <section class="forms-list">
+      <div class="forms-header"
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+          {% if form_filter_name %}
+          <h1>Respuestas: {{ form_filter_name }}</h1>
+          {% else %}
+          <h1>Respuestas</h1>
+          {% endif %}
+        </div>
+
+        {% if is_admin and form_filter_id %}
+        <div style="display: flex; gap: 10px;">
+          <a href="/exportar-csv/{{ form_filter_id }}" class="btn"
+            style="background-color: #27ae60; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+            📊 Exportar a Excel (CSV)
+          </a>
+          <button id="export-gmail-btn" class="btn"
+            style="background-color: #e67e22; color: white; padding: 10px 15px; border-radius: 5px; font-weight: bold; display: flex; align-items: center; gap: 8px; border: none; cursor: pointer;">
+            📧 Exportar a Gmail
+          </button>
+        </div>
+        {% endif %}
+      </div>
+
+      {% if not respuestas %}
+      <p>No hay respuestas disponibles.</p>
+      {% else %}
+      <div class="forms-grid">
+        {% for r in respuestas %}
+        <article class="form-card" id="respuesta-{{ r.ID }}">
+          <div class="form-card-head">
+            <h2 class="form-title">{{ r.form_name }}</h2>
+            <div class="form-actions">
+              <button class="btn btn-secondary ver-respuesta-btn" data-respuesta-id="{{ r.ID }}"
+                data-ruta="{{ r.ruta_respuesta }}">
+                Ver respuesta
+              </button>
+              {% if is_admin %}
+              <span style="font-weight:600; color:#374151">Usuario ID: {{ r.user_id }}</span>
+              {% endif %}
+            </div>
+          </div>
+          <div class="form-card-body">
+            <div class="form-details show">
+              {% if is_admin %}
+              <p><strong>Ruta de respuesta:</strong> <a href="{{ r.ruta_respuesta }}">{{ r.ruta_respuesta }}</a></p>
+              {% endif %}
+              <p><strong>Enviada:</strong> {{ r.fecha_envio }}</p>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="modal-backdrop" id="modal-respuesta" aria-hidden="true">
+        <div class="modal-content modal-respuesta-content" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h3 class="modal-title" id="modal-respuesta-title">Respuesta: Cargando...</h3>
+            <button class="modal-close" id="modal-respuesta-close" aria-label="Cerrar">✕</button>
+          </div>
+          <div class="modal-body modal-respuesta-body">
+            <div id="respuesta-contenido" style="max-height: 500px; overflow-y: auto;">
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="modal-respuesta-close-btn">Cerrar</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+<script>
+  // Manejar click en botones "Ver respuesta"
+  document.querySelectorAll('.ver-respuesta-btn').forEach(btn => {
+    btn.addEventListener('click', async function () {
+      const respuestaId = this.dataset.respuestaId;
+      const ruta = this.dataset.ruta;
+
+      // Extraer el nombre del archivo de la ruta
+      const nombreArchivo = ruta.split('/').pop();
+
+      // Mostrar modal
+      const modal = document.getElementById('modal-respuesta');
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+
+      // Cargar respuesta desde la API
+      try {
+        const response = await fetch(`/api/respuestas/archivo/${nombreArchivo}`);
+        const data = await response.json();
+
+        // Actualizar título
+        document.getElementById('modal-respuesta-title').textContent = `Respuesta: ${data.title || 'Formulario'}`;
+
+        // Renderizar formulario completo con respuestas
+        const contenido = document.getElementById('respuesta-contenido');
+        contenido.innerHTML = '';
+
+        // Título y descripción
+        if (data.title) {
+          const titleDiv = document.createElement('div');
+          titleDiv.className = 'respuesta-form-header';
+          titleDiv.innerHTML = `
+              <h4 style="margin: 0 0 10px 0; color: #333; font-size: 1.2rem;">${data.title}</h4>
+              ${data.description ? `<p style="color: #666; margin: 0 0 20px 0;">${data.description}</p>` : ''}
+            `;
+          contenido.appendChild(titleDiv);
+        }
+
+        // Preguntas con respuestas
+        if (data.questions && data.questions.length > 0) {
+          const formDiv = document.createElement('div');
+          formDiv.className = 'respuesta-form';
+
+          data.questions.forEach((question, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'respuesta-pregunta';
+
+            const answer = data.respuestas[question.id];
+            let answerText = '';
+
+            if (answer !== undefined && answer !== null) {
+              if (Array.isArray(answer)) {
+                answerText = answer.join(', ');
+              } else {
+                answerText = String(answer);
+              }
+
+              // 2. MODIFICADO: Añadir botón SVG si es un Mapa Muscular
+              if (question.type === 'muscle-map' && answerText.trim() !== '') {
+                // Limpiamos espacios por si acaso para la URL
+                const zonaLimpia = answerText.trim();
+                answerText += `
+                      <div style="margin-top: 15px;">
+                        <a href="/exportar-svg/${zonaLimpia}" class="btn" style="background-color: #8e44ad; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; display: inline-block; font-size: 0.9em;">
+                          📥 Descargar Mapa Corporal (SVG)
+                        </a>
+                      </div>
+                    `;
+              }
+
+            } else {
+              answerText = '<em style="color: #ccc;">(Sin respuesta)</em>';
+            }
+
+            questionDiv.innerHTML = `
+                <div class="respuesta-pregunta-header">
+                  <strong>${index + 1}. ${question.text || `Pregunta ${index + 1}`}</strong>
+                  ${question.required ? '<span style="color: #ff6b6b; margin-left: 5px;">*</span>' : ''}
+                </div>
+                <div class="respuesta-pregunta-tipo">
+                  <small style="color: #999;">Tipo: ${question.type}</small>
+                </div>
+                <div class="respuesta-pregunta-answer">
+                  ${answerText}
+                </div>
+              `;
+            formDiv.appendChild(questionDiv);
+          });
+
+          contenido.appendChild(formDiv);
+        }
+
+        // Información de fecha
+        if (data.fecha_respuesta) {
+          const infoDiv = document.createElement('div');
+          infoDiv.className = 'respuesta-info';
+          infoDiv.innerHTML = `
+              <hr style="margin: 20px 0; border: none; border-top: 1px solid #e0e0e0;">
+              <p style="color: #666; font-size: 0.9rem; margin: 0;">
+                <strong>Fecha de respuesta:</strong> ${new Date(data.fecha_respuesta).toLocaleString('es-ES')}
+              </p>
+            `;
+          contenido.appendChild(infoDiv);
+        }
+
+      } catch (error) {
+        console.error('Error cargando respuesta:', error);
+        document.getElementById('respuesta-contenido').innerHTML = '<p style="color: #ff6b6b;">Error al cargar la respuesta</p>';
+      }
+    });
+  });
+
+  // Manejar cierre de modal
+  document.getElementById('modal-respuesta-close').addEventListener('click', function () {
+    const modal = document.getElementById('modal-respuesta');
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+
+  document.getElementById('modal-respuesta-close-btn').addEventListener('click', function () {
+    const modal = document.getElementById('modal-respuesta');
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+
+  // Cerrar modal al hacer click fuera
+  document.getElementById('modal-respuesta').addEventListener('click', function (e) {
+    if (e.target === this) {
+      this.classList.remove('show');
+      this.setAttribute('aria-hidden', 'true');
+    }
+  });
+
+  // Manejar click en "Exportar a Gmail"
+  const exportGmailBtn = document.getElementById('export-gmail-btn');
+  if (exportGmailBtn) {
+    exportGmailBtn.addEventListener('click', async function () {
+      const email = prompt("Introduce el email de destino para recibir el resumen de respuestas:");
+      if (!email) return;
+
+      const formId = "{{ form_filter_id }}";
+
+      try {
+        this.disabled = true;
+        this.textContent = "⌛ Enviando...";
+
+        const response = await fetch(`/api/exportar-gmail/${formId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          alert("✅ " + data.message);
+        } else {
+          alert("❌ Error: " + data.error);
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert("❌ Error al conectar con el servidor");
+      } finally {
+        this.disabled = false;
+        this.textContent = "📧 Exportar a Gmail";
+      }
+    });
+  }
+</script>
+{% endblock %}

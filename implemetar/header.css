@@ -1,0 +1,154 @@
+/* Header specific styles (moved from styles.css) */
+
+header {
+    height: var(--header-height);
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    /* asegura que el contenedor interno se centre */
+    align-items: center;
+}
+
+.site-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(0.6rem, 1.8vw, 1rem);
+    /* Usar variables comunes para que header y footer compartan la misma caja */
+    width: var(--container-width);
+    margin: var(--container-vert-margin) auto;
+    margin-top: 2%;
+    padding: 0 var(--container-padding-inline);
+    height: 100%;
+    background: #E8C823;
+    border-radius: 8px;
+    /* borde ligeramente más oscuro que el fondo */
+    border: 5px solid rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 -6px 10px rgba(0, 0, 0, 0.04);
+}
+
+.site-header-inner .logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* aumentado: mayor que la altura del header para destacar */
+    width: calc(var(--header-height) * 1.25);
+    height: calc(var(--header-height) * 1.25);
+    padding: clamp(8px, 1.4vw, 14px);
+    flex: 0 0 auto;
+}
+
+.site-header-inner .logo img {
+    width: auto;
+    display: block;
+    /* escala en función del contenedor circular (ahora mayor) */
+    max-width: 100%;
+    max-height: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.4rem, 1.2vw, 0.9rem);
+}
+
+
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    height: calc(var(--header-height) * 0.6);
+    padding: 0 clamp(.6rem, 1.8vw, .9rem);
+    text-decoration: none;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: .5rem;
+    font-weight: 600;
+    font-size: clamp(.9rem, 1.2vw, 1.05rem);
+    min-height: 40px;
+    transition: background .15s ease, transform .08s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(0, 0, 0, 0.6);
+    transform: translateY(-1px);
+}
+
+.home-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    border-radius: 6px;
+}
+
+.home-link:focus {
+    outline: 2px solid rgba(31, 122, 236, 0.45);
+    outline-offset: 3px;
+}
+
+.home-img {
+    display: block;
+    height: calc(var(--header-height) * 0.6);
+    width: auto;
+    max-height: calc(var(--header-height) * 0.8);
+    transition: transform .12s ease, filter .12s ease;
+}
+
+.home-link:hover .home-img,
+.home-link:focus .home-img {
+    transform: scale(1.08);
+    filter: brightness(1.03);
+}
+
+/* Profile link (to the right of logout) */
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    border-radius: 6px;
+    margin-left: 0.4rem;
+}
+
+.profile-link:focus {
+    outline: 2px solid rgba(31, 122, 236, 0.45);
+    outline-offset: 3px;
+}
+
+.profile-img {
+    display: block;
+    height: calc(var(--header-height) * 0.56);
+    width: auto;
+    max-height: calc(var(--header-height) * 0.78);
+    transition: transform .12s ease, filter .12s ease;
+}
+
+.profile-link:hover .profile-img,
+.profile-link:focus .profile-img {
+    transform: scale(1.05);
+    filter: brightness(1.02);
+}
+
+/* Small screens: header specific adjustments */
+@media (max-width: 420px) {
+    .site-header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .main-nav {
+        justify-content: flex-end;
+    }
+
+    .nav-btn {
+        width: auto;
+    }
+}

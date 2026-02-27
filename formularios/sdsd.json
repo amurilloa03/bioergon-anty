@@ -1,0 +1,95 @@
+{
+  "id": 10,
+  "nombre": "sdsd",
+  "descripcion": "",
+  "preguntas": [
+    {
+      "id": 1769166948207,
+      "tipo": "long-text",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 0
+    },
+    {
+      "id": 1769166949226,
+      "tipo": "checkbox",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [
+        "Opción 1",
+        "Opción 2"
+      ],
+      "imagen": null,
+      "orden": 1
+    },
+    {
+      "id": 1769166950039,
+      "tipo": "rating",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 2
+    },
+    {
+      "id": 1769166950816,
+      "tipo": "date",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 3
+    },
+    {
+      "id": 1769166995565,
+      "tipo": "multiple-choice",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [
+        "Opción 1",
+        "Opción 2"
+      ],
+      "imagen": null,
+      "orden": 4
+    },
+    {
+      "id": 1769166999732,
+      "tipo": "rating",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 5
+    },
+    {
+      "id": 1769167000687,
+      "tipo": "rating",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 6
+    },
+    {
+      "id": 1769167001645,
+      "tipo": "rating",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 7
+    }
+  ],
+  "creado": "2026-01-23T11:15:42.503482",
+  "modificado": "2026-01-23T11:16:43.263340"
+}

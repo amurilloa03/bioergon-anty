@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Perfil{% endblock %}
+
+{% block content %}
+<main class="container">
+  <div class="forms-panel" style="max-width: 700px;">
+    <section class="forms-list">
+        {% if user %}
+        <div class="forms-header" style="align-items:flex-start; justify-content:space-between;">
+          <h1>Perfil de <strong>{{ user.nombre }}{% if user.admin %} (Administrador){% endif %}</strong></h1>
+        </div>
+        <div class="profile-grid">
+          <p><strong>Nombre:</strong> {{ user.nombre }}</p>
+          <p><strong>Apellidos:</strong> {{ user.apellidos or '—' }}</p>
+          <p><strong>Correo:</strong> {{ user.correo or '—' }}</p>
+          <p><strong>Código postal:</strong> {{ user.c_postal or '—' }}</p>
+          <p><strong>ID usuario:</strong> {{ user.ID }}</p>
+          <button id="edit-profile-open" class="btn btn-primary" type="button">Editar perfil</button>
+          <a class="btn btn-secondary" href="{{ url_for('respuestas') }}" style="margin-left:0.6rem;">Ver mis respuestas</a>
+        </div>
+        <!-- Modal editar perfil -->
+        <div class="modal-backdrop" id="modal-backdrop-perfil" aria-hidden="true">
+          <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title-perfil">
+            <div class="modal-header">
+              <h3 class="modal-title" id="modal-title-perfil">Editar perfil</h3>
+              <button class="modal-close" id="modal-close-perfil" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="modal-body">
+              <form id="perfil-form" method="post" action="{{ url_for('edit_perfil') }}">
+                <div id="perfil-form-error" style="color:#b91c1c; font-weight:600; display:none; margin-bottom:0.5rem;"></div>
+                <label for="perfil-nombre">Nombre</label>
+                <input id="perfil-nombre" name="nombre" type="text" required value="{{ user.nombre }}">
+
+                <label for="perfil-apellidos" style="margin-top:0.5rem;">Apellidos</label>
+                <input id="perfil-apellidos" name="apellidos" type="text" value="{{ user.apellidos }}">
+
+                <label for="perfil-correo" style="margin-top:0.5rem;">Correo</label>
+                <input id="perfil-correo" name="correo" type="email" required value="{{ user.correo }}">
+
+                <label for="perfil-c_postal" style="margin-top:0.5rem;">Código postal</label>
+                <input id="perfil-c_postal" name="c_postal" type="text" required value="{{ user.c_postal }}">
+
+                <label for="perfil-password" style="margin-top:0.5rem;">Nueva contraseña <small>(dejar en blanco para no cambiar)</small></label>
+                <input id="perfil-password" name="password" type="password" placeholder="*********">
+
+                <div class="modal-actions">
+                  <button type="button" class="btn btn-secondary" id="modal-cancel-perfil">Cancelar</button>
+                  <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        {% if profile_msg %}
+          <p style="margin-top:0.6rem; color: #065f46; font-weight:600;">{{ profile_msg }}</p>
+        {% endif %}
+        <p style="margin-top:0.8rem;">Aquí puedes ver tus datos. Pulsa "Editar perfil" para modificarlos.</p>
+        {% else %}
+          <p>No has iniciado sesión. <a href="{{ url_for('index') }}">Inicia sesión</a> para ver tu perfil.</p>
+        {% endif %}
+    </section>
+  </div>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+{% endblock %}

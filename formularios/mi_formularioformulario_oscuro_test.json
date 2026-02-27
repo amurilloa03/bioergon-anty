@@ -1,0 +1,18 @@
+{
+  "id": 17,
+  "nombre": "Mi FormularioFormulario Oscuro Test",
+  "descripcion": "",
+  "theme": "dark",
+  "preguntas": [
+    {
+      "id": 1772109459310,
+      "type": "short-text",
+      "text": "",
+      "required": false,
+      "options": [],
+      "image": null
+    }
+  ],
+  "creado": "2026-02-26T12:37:43.908664",
+  "modificado": "2026-02-26T12:37:43.908664"
+}

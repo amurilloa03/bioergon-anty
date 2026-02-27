@@ -1,0 +1,42 @@
+{
+  "id": 15,
+  "nombre": "mapa del cuerpo",
+  "descripcion": "",
+  "preguntas": [
+    {
+      "id": 1770642831403,
+      "tipo": "checkbox",
+      "tipo_id": null,
+      "texto": "elige opciones",
+      "requerida": false,
+      "opciones": [
+        "Opción 1",
+        "Opción 2"
+      ],
+      "imagen": null,
+      "orden": 0
+    },
+    {
+      "id": 1770642843758,
+      "tipo": "long-text",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 1
+    },
+    {
+      "id": 1770642923124,
+      "tipo": "muscle-map",
+      "tipo_id": null,
+      "texto": "mapa nordico",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 2
+    }
+  ],
+  "creado": "2026-02-09T13:13:36.601319",
+  "modificado": "2026-02-09T13:15:31.427274"
+}

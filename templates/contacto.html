@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Contacto - Bioergon{% endblock %}
+
+{% block content %}
+<style>
+    .contacto-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 40px 20px;
+    }
+
+    .contacto-card {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .contacto-card h1 {
+        margin-top: 0;
+        color: #333;
+        font-size: 26px;
+        text-align: center;
+    }
+
+    .contacto-card p {
+        color: #666;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #4b5563;
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 15px;
+        box-sizing: border-box;
+        transition: border-color 0.3s;
+        font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+
+    .btn-enviar {
+        width: 100%;
+        padding: 14px;
+        background: #10b981;
+        /* Verde Bioergon */
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .btn-enviar:hover {
+        background: #059669;
+    }
+
+    .mensaje-exito {
+        background: #d1fae5;
+        color: #065f46;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: bold;
+        border: 1px solid #34d399;
+    }
+</style>
+
+<div class="contacto-wrapper">
+    <div class="contacto-card">
+
+        {% if enviado %}
+        <div class="mensaje-exito">
+            ✅ ¡Mensaje enviado con éxito!<br>Nos pondremos en contacto contigo pronto.
+        </div>
+        <br>
+        <div style="text-align: center;">
+            <a href="{{ url_for('contacto') }}" style="color: #667eea; text-decoration: none;">Enviar otro mensaje</a>
+        </div>
+        {% else %}
+        <h1>¿En qué podemos ayudarte?</h1>
+        <p>Escríbenos y resolveremos tus dudas lo antes posible.</p>
+
+        <form action="{{ url_for('contacto') }}" method="POST">
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Ej: Laura Gómez">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+            </div>
+
+            <div class="form-group">
+                <label for="mensaje">Tu mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required
+                    placeholder="Escribe aquí tu duda o consulta..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar">✉️ Enviar Mensaje</button>
+        </form>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

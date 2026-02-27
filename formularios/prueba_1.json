@@ -1,0 +1,56 @@
+{
+  "id": 9,
+  "nombre": "Prueba 1",
+  "descripcion": "",
+  "preguntas": [
+    {
+      "id": 1763468294615,
+      "tipo": "short-text",
+      "tipo_id": null,
+      "texto": "Prueba de pregunta",
+      "requerida": true,
+      "opciones": [],
+      "imagen": null,
+      "orden": 0
+    },
+    {
+      "id": 1763468320423,
+      "tipo": "multiple-choice",
+      "tipo_id": null,
+      "texto": "Que prefieres?",
+      "requerida": false,
+      "opciones": [
+        "Opción 1",
+        "Opción 2",
+        "Nueva opción"
+      ],
+      "imagen": null,
+      "orden": 1
+    },
+    {
+      "id": 1763468366240,
+      "tipo": "rating",
+      "tipo_id": null,
+      "texto": "Cuanto te ha gustado?",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 2
+    },
+    {
+      "id": 1763470530904,
+      "tipo": "checkbox",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [
+        "Opción 1",
+        "Opción 2"
+      ],
+      "imagen": null,
+      "orden": 3
+    }
+  ],
+  "creado": "2025-11-18T12:04:57.644617",
+  "modificado": "2025-11-18T12:55:43.580690"
+}

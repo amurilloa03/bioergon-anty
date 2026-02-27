@@ -1,0 +1,19 @@
+{
+  "id": 14,
+  "nombre": "mapa",
+  "descripcion": "",
+  "preguntas": [
+    {
+      "id": 1770642696322,
+      "tipo": "muscle-map",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 0
+    }
+  ],
+  "creado": "2026-02-09T13:02:11.906939",
+  "modificado": "2026-02-09T13:11:38.139186"
+}

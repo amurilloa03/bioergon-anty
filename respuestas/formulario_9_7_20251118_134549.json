@@ -1,0 +1,12 @@
+{
+  "id_formulario": 9,
+  "id_usuario": 7,
+  "nombre_formulario": "Prueba 1",
+  "respuestas": {
+    "1763468294615": "Hello",
+    "1763468320423": "Opción 1",
+    "1763468366240": 2
+  },
+  "fecha_respuesta": "2025-11-18T13:45:49.433310",
+  "ip_usuario": "127.0.0.1"
+}

@@ -1,0 +1,53 @@
+/* Footer specific styles (moved from styles.css) */
+
+footer {
+    margin-bottom: 0rem;
+    background: transparent;
+    color: #fff;
+}
+
+.footer-inner {
+    width: var(--container-width);
+    margin: var(--container-vert-margin) auto;
+    padding: clamp(.8rem, 2.2vw, 1.2rem) 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #206EE3;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    border: 5px solid rgba(0, 0, 0, 0.30);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 6px 10px rgba(0, 0, 0, 0.04);
+    box-sizing: border-box;
+}
+
+.socials {
+    display: flex;
+    gap: clamp(.6rem, 1.6vw, 1rem);
+    align-items: center;
+}
+
+.social-link img {
+    display: block;
+    height: clamp(28px, 4.2vw, 40px);
+    width: auto;
+    filter: brightness(1) invert(0);
+    transition: transform .12s ease, filter .12s ease;
+}
+
+.social-link:hover img,
+.social-link:focus img {
+    transform: translateY(-3px) scale(1.06);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
+}
+
+/* Small screens: footer specific adjustments */
+@media (max-width: 420px) {
+    .footer-inner {
+        padding: .6rem 0;
+    }
+
+    .social-link img {
+        height: 28px;
+    }
+}

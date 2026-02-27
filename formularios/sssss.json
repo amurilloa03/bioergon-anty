@@ -1,0 +1,58 @@
+{
+  "id": 12,
+  "nombre": "sssss",
+  "descripcion": "",
+  "preguntas": [
+    {
+      "id": 1769167114355,
+      "tipo": "dropdown",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [
+        "Opción 1",
+        "Opción 2"
+      ],
+      "imagen": null,
+      "orden": 0
+    },
+    {
+      "id": 1769170195308,
+      "tipo": "dropdown",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [
+        "Opción 1",
+        "Opción 2"
+      ],
+      "imagen": null,
+      "orden": 1
+    },
+    {
+      "id": 1769514568619,
+      "tipo": "date",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [],
+      "imagen": null,
+      "orden": 2
+    },
+    {
+      "id": 1769514690790,
+      "tipo": "dropdown",
+      "tipo_id": null,
+      "texto": "",
+      "requerida": false,
+      "opciones": [
+        "Opción 1",
+        "Opción 2"
+      ],
+      "imagen": null,
+      "orden": 3
+    }
+  ],
+  "creado": "2026-01-23T11:18:22.989189",
+  "modificado": "2026-01-27T11:52:56.298947"
+}

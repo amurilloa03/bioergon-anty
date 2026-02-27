@@ -1,0 +1,227 @@
+/* Styles shared by login and registration forms */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.login-form label {
+    font-weight: 600;
+    font-size: clamp(.9rem, 1.2vw, 1rem);
+}
+
+.login-input {
+    width: 100%;
+    padding: .6rem;
+    margin: .15rem 0 .35rem 0;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+.login-input:focus {
+    outline: 3px solid rgba(31, 122, 236, 0.15);
+    outline-offset: 2px;
+}
+
+.login-actions {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+}
+
+.login-button {
+    display: inline-block;
+    padding: .6rem 1rem;
+    background: #1f7aec;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    border: 0;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #1666d6;
+    transform: translateY(-2px);
+}
+
+.form-error {
+    color: #c0392b;
+    font-weight: 700;
+    margin-bottom: .4rem;
+}
+
+/* Estilos mejorados para errores inline (client-side) */
+#client-error.form-error {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    background: rgba(192, 57, 43, 0.06);
+    border: 1px solid rgba(192, 57, 43, 0.16);
+    box-shadow: 0 6px 14px rgba(192, 57, 43, 0.06);
+    animation: popIn 220ms ease-out;
+}
+
+#client-error.form-error::before {
+    content: "⚠";
+    display: inline-block;
+    font-size: 1.05rem;
+    line-height: 1;
+    color: #c0392b;
+}
+
+@keyframes popIn {
+    from {
+        transform: translateY(-6px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Utility to hide elements; used to toggle the client/server error box */
+.hidden {
+    display: none !important;
+}
+
+/* Input error state: used to highlight empty/invalid inputs */
+.input-error {
+    border: 2px solid #c0392b;
+    box-shadow: 0 6px 14px rgba(192, 57, 43, 0.06);
+    background-color: rgba(192, 57, 43, 0.02);
+}
+
+.login-input.input-error:focus {
+    outline: none;
+    box-shadow: 0 6px 18px rgba(192, 57, 43, 0.12);
+}
+
+/* Small screens: ensure inputs are comfortable */
+@media (max-width: 420px) {
+    .login-button {
+        padding: .55rem .8rem;
+    }
+}
+
+/* Index (hero centered) */
+.index-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2.2vw, 2rem);
+    width: 90%;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    /* intentar centrar verticalmente restando la altura del header y un margen estimado para footer */
+    min-height: calc(100vh - var(--header-height) - 160px);
+}
+
+.index-logo {
+    display: inline-block;
+    background: #D5F2D9;
+    border-radius: 50%;
+    /* aumentado: mayores valores para destacar en index */
+    width: clamp(140px, 32vw, 320px);
+    height: clamp(140px, 32vw, 320px);
+    padding: clamp(10px, 2.5vw, 18px);
+    box-sizing: border-box;
+    object-fit: contain;
+    /* Sombra externa más pronunciada para la burbuja del index */
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
+}
+
+.index-card {
+    display: flex;
+    flex-direction: column;
+    background: #D5F2D9;
+    padding: clamp(.8rem, 2vw, 1.2rem);
+    border-radius: 10px;
+    border: 5px solid #4A9151;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
+    width: 50%;
+}
+
+.index-link {
+    display: inline-block;
+    padding: .6rem 1rem;
+    background: #1f7aec;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: large;
+    margin: 5%
+}
+
+.index-link:hover {
+    background: #1666d6;
+    transform: translateY(-2px);
+}
+
+/* OAuth Styles */
+.oauth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1rem 0;
+    color: #666;
+}
+
+.oauth-divider::before,
+.oauth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ccc;
+}
+
+.oauth-divider span {
+    padding: 0 10px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.google-login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #ffffff;
+    color: #3c4043;
+    border: 1px solid #dadce0;
+    padding: 10px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-family: 'Roboto', 'Google Sans', sans-serif;
+    transition: background-color .2s, box-shadow .2s;
+}
+
+.google-login-button:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 1px 2px 0 rgba(60,64,67,.30), 0 1px 3px 1px rgba(60,64,67,.15);
+}
+
+.google-login-button img {
+    width: 18px;
+    height: 18px;
+}
+
+.login-button.secondary {
+    background: #4A9151;
+}
+
+.login-button.secondary:hover {
+    background: #3e7a44;
+}
